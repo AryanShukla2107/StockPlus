@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 380 110" width="380" height="110">
+  <defs>
+    <linearGradient id="sGrad" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#1f2937"/>
+      <stop offset="52%" stop-color="#1f2937"/>
+      <stop offset="100%" stop-color="#2563eb"/>
+    </linearGradient>
+  </defs>
+
+  <!-- S monogram (dark top, blue bottom) -->
+  <text x="2" y="90" font-family="Arial, Helvetica, sans-serif" font-size="112" font-weight="900" fill="url(#sGrad)">S</text>
+
+  <!-- ascending chart bars -->
+  <g fill="#2563eb">
+    <rect x="30" y="62" width="8" height="22" rx="1.5"/>
+    <rect x="43" y="52" width="8" height="32" rx="1.5"/>
+    <rect x="56" y="42" width="8" height="42" rx="1.5"/>
+  </g>
+
+  <!-- upward trend arrow -->
+  <polyline points="26,70 41,57 53,63 78,37" fill="none" stroke="#2563eb" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+  <polygon points="86,31 69,33 80,48" fill="#2563eb"/>
+
+  <!-- STOCK+ wordmark -->
+  <text x="112" y="76" font-family="Arial, Helvetica, sans-serif" font-size="56" font-weight="800" letter-spacing="2" fill="#1f2937">STOCK<tspan fill="#2563eb">+</tspan></text>
+</svg>
