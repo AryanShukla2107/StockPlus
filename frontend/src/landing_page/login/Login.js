@@ -1,5 +1,6 @@
 import React, { useState } from "react";
 import { Link } from "react-router-dom";
+import { API_URL, DASHBOARD_URL } from "../../config";
 
 function Login() {
   const [form, setForm] = useState({ email: "", password: "" });
@@ -14,7 +15,7 @@ function Login() {
     setMessage(null);
     setLoading(true);
     try {
-      const res = await fetch("http://localhost:3002/login", {
+      const res = await fetch(`${API_URL}/login`, {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify(form),
@@ -25,9 +26,9 @@ function Login() {
           type: "success",
           text: `Welcome back, ${data.user.username}! Opening dashboard...`,
         });
-        // Dashboard runs as a separate app on port 3001.
+        // Redirect to the dashboard app (separate deployment).
         setTimeout(() => {
-          window.location.href = "http://localhost:3001";
+          window.location.href = DASHBOARD_URL;
         }, 1200);
       } else {
         setMessage({ type: "danger", text: data.message || "Login failed." });

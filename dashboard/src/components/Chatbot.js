@@ -1,5 +1,6 @@
 import React, { useState, useRef, useEffect } from "react";
 import axios from "axios";
+import { API_URL } from "../config";
 
 import "./Chatbot.css";
 
@@ -29,7 +30,7 @@ const Chatbot = () => {
     setLoading(true);
 
     try {
-      const res = await axios.post("http://localhost:3002/chatbot", {
+      const res = await axios.post(`${API_URL}/chatbot`, {
         message: text,
       });
       setMessages((prev) => [
