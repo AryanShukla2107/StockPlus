@@ -28,6 +28,23 @@ app.use(bodyParser.json());
 
 app.use(chatbotRouter);
 
+// Root health-check — confirms the API is running.
+app.get("/", (req, res) => {
+  res.json({
+    status: "ok",
+    service: "Stock+ backend API",
+    message: "API is running. Use the endpoints below.",
+    endpoints: [
+      "/allHoldings",
+      "/allPositions",
+      "/newOrder",
+      "/register",
+      "/login",
+      "/chatbot",
+    ],
+  });
+});
+
 // ---- Auth: basic register/login (passwords hashed with bcrypt; no sessions yet) ----
 app.post("/register", async (req, res) => {
   try {
